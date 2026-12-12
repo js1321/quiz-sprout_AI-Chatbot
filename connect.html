@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect AI · Quiz Sprout</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#fcf7f5;color:#321923;margin:0}main{max-width:620px;margin:5vh auto;padding:24px}h1{margin:0}label{display:block;font-weight:650;margin:12px 0}input,select{display:block;width:100%;padding:9px;border:1px solid #947e83;border-radius:8px;font:inherit}button{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid #991137;background:white;cursor:pointer;margin:3px}button[type=submit]{background:#991137;color:white}button:disabled{opacity:.6}#status{white-space:pre-wrap;color:#612232}small{display:block}
+</style></head><body><main><h1>Connect AI</h1>
+<p>Your study chat is called <strong>Quizzability</strong>. Open the robot on any Quizzability page to continue it.</p>
+<form>
+<label>Connection<select id="preset"><option value="ollama">Ollama on this computer</option><option value="custom">Custom compatible server</option></select></label>
+<p id="hint"></p>
+<label>Chat Completions endpoint<input id="endpoint" required type="url"></label>
+<label>API key (if your server needs one)<input id="key" type="password" autocomplete="off"></label>
+<button type="button" id="discover">Find models</button>
+<label id="available" hidden>Available models<select id="models"></select></label>
+<label>Model ID<input id="model" required placeholder="Choose a model above or enter its ID"></label>
+<button type="submit">Test &amp; connect</button><button type="button" id="clear">Use demo mode</button></form>
+<p id="status" role="status"></p>
+<details><summary>What goes to my model?</summary><p>Word lookups, current question wording, review feedback, and selected screenshots are sent when you use those tools. A follow-up includes recent relevant turns from this connection. Screenshots require a vision model. Your study chat and saved cards stay in this Chrome profile. Connection credentials last for this browser session. Hosted providers may charge for requests, including the connection test.</p></details></main>
+<script src="connect.js"></script></body></html>

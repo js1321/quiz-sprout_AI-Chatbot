@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Quiz Sprout · Future17",
+  "version": "0.5.7",
+  "minimum_chrome_version": "116",
+  "description": "Selection glossary, quiz review and SDG learning games.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_page": "connect.html",
+  "action": {
+    "default_title": "Quiz Sprout · Enable capture on this tab"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.quizzability.com/*",
+        "https://quizzability.com/*"
+      ],
+      "js": [
+        "study.js",
+        "page-tutor.js",
+        "field-notes.js",
+        "drag.js",
+        "word-cards.js",
+        "pet.js"
+      ]
+    }
+  ]
+}
+
